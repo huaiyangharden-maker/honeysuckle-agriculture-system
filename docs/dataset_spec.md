@@ -1,5 +1,9 @@
 # 金银花病虫害图像数据集文档
 
+**GitHub仓库**: [https://github.com/huaiyangharden-maker/honeysuckle-agriculture-system](https://github.com/huaiyangharden-maker/honeysuckle-agriculture-system)
+
+**更新日期**: 2026-04-18
+
 ## 1. 数据集概述
 
 本数据集用于金银花长势监测及病虫害识别系统的训练与测试。数据集包含8类病虫害图像和3级长势分级样本，每类样本≥500张。

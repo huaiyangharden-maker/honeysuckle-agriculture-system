@@ -1,6 +1,10 @@
-# Windows/Linux 双平台部署指南
+# 金银花长势监测及病虫害识别系统部署指南
 
-## 金银花长势监测及病虫害识别智慧农业系统
+## 系统部署文档
+
+**GitHub仓库**: [https://github.com/huaiyangharden-maker/honeysuckle-agriculture-system](https://github.com/huaiyangharden-maker/honeysuckle-agriculture-system)
+
+**更新日期**: 2026-04-18
 
 ---
 
@@ -35,30 +39,46 @@
 
 ---
 
-## Windows 部署
+## 安装方法
 
-### 方法一：使用 pip 安装（推荐）
+### 1. 从 GitHub 克隆项目
 
-#### 1. 安装 Python 3.10
-
-访问 [Python 官网](https://www.python.org/downloads/) 下载 Python 3.10 或更高版本。
-
-安装时勾选：
-- ✅ Add Python to PATH
-- ✅ Install pip
-
-#### 2. 创建虚拟环境（可选但推荐）
-
-打开 PowerShell 或 CMD：
-
+#### Windows
 ```powershell
-cd d:\python\PythonProject6\新项目\honeysuckle_agriculture_system
+# 克隆仓库
+git clone https://github.com/huaiyangharden-maker/honeysuckle-agriculture-system
+cd honeysuckle-agriculture-system
 
 # 创建虚拟环境
 python -m venv venv
-
-# 激活虚拟环境
 .\venv\Scripts\activate
+```
+
+#### Linux
+```bash
+# 克隆仓库
+git clone https://github.com/huaiyangharden-maker/honeysuckle-agriculture-system
+cd honeysuckle-agriculture-system
+
+# 创建虚拟环境
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 2. 安装依赖
+
+```bash
+# 升级 pip
+pip install --upgrade pip
+
+# 安装 PyTorch (CPU 版本)
+pip install torch==1.13.1 torchvision==0.14.1
+
+# 安装 PyTorch (GPU 版本，如需要)
+pip install torch==1.13.1+cu113 torchvision==0.14.1+cu113 -f https://download.pytorch.org/whl/torch_stable.html
+
+# 安装其他依赖
+pip install -r requirements.txt
 ```
 
 #### 3. 安装依赖

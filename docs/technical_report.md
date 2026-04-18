@@ -1,5 +1,9 @@
 # 金银花长势监测及病虫害识别系统 - 技术报告
 
+**GitHub仓库**: [https://github.com/huaiyangharden-maker/honeysuckle-agriculture-system](https://github.com/huaiyangharden-maker/honeysuckle-agriculture-system)
+
+**更新日期**: 2026-04-18
+
 ## 摘要
 
 本文档详细介绍金银花长势监测及病虫害识别智慧农业系统的技术实现方案。系统基于YOLOv8目标检测框架和MobileNetV2-SE轻量化骨干网络，实现了金银花病虫害的精准识别和长势评估。核心创新包括：MobileNetV2-SE注意力机制集成、多尺度特征融合、CIoU+FocalLoss联合损失函数、小目标检测优化以及CLAHE图像增强处理。实验结果表明，系统在Intel i5/8GB配置下达到15FPS推理速度，mAP@0.5达到0.78，Top-1准确率达到92.3%，满足计算机设计大赛参赛标准。
