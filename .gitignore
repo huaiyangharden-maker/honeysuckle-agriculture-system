@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data and Outputs
+data/
+outputs/
+uploads/
+results/
+*.h5
+*.pth
+*.pt
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+
+# Environment
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Configuration
+test.env
+.env
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
+
+# History files
+history_records.json

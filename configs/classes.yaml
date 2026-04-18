@@ -1,0 +1,62 @@
+ncov_classes:
+  0: "金银花健康"
+  1: "金银花白粉病"
+  2: "金银花叶斑病"
+  3: "金银花锈病"
+  4: "金银花细菌性斑点"
+  5: "金银花枯萎病"
+  6: "金银花腐烂病"
+
+growth_grading:
+  health:
+    1:
+      name: "一级(优秀)"
+      min_score: 90
+      description: "叶片浓绿有光泽，无病虫害症状，长势健壮"
+    2:
+      name: "二级(良好)"
+      min_score: 75
+      description: "叶片绿色，轻微黄化，长势较好"
+    3:
+      name: "三级(一般)"
+      min_score: 60
+      description: "叶片部分黄化，有少量病虫害"
+    4:
+      name: "四级(较差)"
+      min_score: 40
+      description: "叶片大面积黄化，病虫害较严重"
+    5:
+      name: "五级(差)"
+      min_score: 0
+      description: "叶片枯萎脱落，病虫害严重"
+
+  coverage:
+    1:
+      name: "覆盖率>90%"
+      description: "金银花覆盖面积占监测区域90%以上"
+    2:
+      name: "覆盖率70%-90%"
+      description: "金银花覆盖面积占监测区域70%-90%"
+    3:
+      name: "覆盖率50%-70%"
+      description: "金银花覆盖面积占监测区域50%-70%"
+    4:
+      name: "覆盖率<50%"
+      description: "金银花覆盖面积占监测区域50%以下"
+
+  stage:
+    1:
+      name: "幼苗期"
+      description: "植株高度<30cm，叶片3-5片"
+    2:
+      name: "抽蔓期"
+      description: "植株开始抽蔓，藤蔓长度30-100cm"
+    3:
+      name: "开花期"
+      description: "开始出现花蕾或开花"
+    4:
+      name: "结果期"
+      description: "花朵凋谢，开始结果"
+    5:
+      name: "成熟期"
+      description: "果实成熟，呈现特有色泽"

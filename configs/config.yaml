@@ -1,0 +1,169 @@
+project:
+  name: "金银花长势监测及病虫害识别智慧农业系统"
+  version: "1.0.0"
+  description: "基于YOLOv8和MobileNetV2-SE的金银花病虫害智能识别与长势监测系统"
+
+model:
+  type: "yolov8n"
+  pretrained: true
+  path: "outputs/金银花病害识别/best_model.pth"
+  backbone:
+    type: "MobileNetV2_SE"
+    pretrained_weights: "mobilenet_v2_weights.pth"
+    compression_ratio: 16
+    dropout: 0.2
+  neck:
+    type: "PANet"
+    out_channels: [256, 512, 1024]
+    num_repeats: [3, 6, 3]
+    fusion_type: "adaptive_weight"
+  head:
+    type: "YOLOv8Head"
+    num_classes: 7
+    anchors: 3
+    strides: [8, 16, 32]
+
+detection:
+  classes:
+    - "金银花健康"
+    - "金银花白粉病"
+    - "金银花叶斑病"
+    - "金银花锈病"
+    - "金银花细菌性斑点"
+    - "金银花枯萎病"
+    - "金银花腐烂病"
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+  max_detections: 300
+  small_object_threshold: 5
+
+growth:
+  health_levels:
+    - "一级(优秀)"
+    - "二级(良好)"
+    - "三级(一般)"
+    - "四级(较差)"
+    - "五级(差)"
+  coverage_levels:
+    - "覆盖率>90%"
+    - "覆盖率70%-90%"
+    - "覆盖率50%-70%"
+    - "覆盖率<50%"
+  growth_stages:
+    - "幼苗期"
+    - "抽蔓期"
+    - "开花期"
+    - "结果期"
+    - "成熟期"
+
+loss:
+  box_weight: 0.3
+  cls_weight: 0.7
+  ciou_weight: 0.3
+  focal_weight: 0.7
+  gamma: 2.0
+  alpha: 0.25
+
+preprocessing:
+  input_size: [640, 640]
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+  clahe:
+    enabled: true
+    clip_limit: 2.0
+    tile_grid_size: [8, 8]
+
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+
+training:
+  batch_size: 16
+  epochs: 100
+  optimizer: "AdamW"
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  scheduler: "CosineAnnealingLR"
+  amp: true
+  save_interval: 10
+  eval_interval: 1
+
+inference:
+  device: "cuda"
+  half_precision: false
+  fpsthrough: true
+  batch_size: 1
+  num_workers: 4
+
+web:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  secret_key: "honeysuckle_agriculture_secret_key_2024"
+  max_content_length: 10 * 1024 * 1024
+  allowed_extensions: ["jpg", "jpeg", "png"]
+
+camera:
+  fps: 30
+  resolution: [640, 480]
+  buffer_size: 1
+  inference_interval: 100
+
+visualization:
+  line_color: [0, 255, 0]
+  line_thickness: 2
+  font_scale: 0.5
+  font_thickness: 2
+  box_alpha: 0.4
+
+data:
+  train_path: "data/金银花病害识别/train"
+  val_path: "data/金银花病害识别/val"
+  test_path: "data/金银花病害识别/test"
+  class_names_path: "configs/classes.yaml"
+
+prevention:
+  recommendations:
+    "金银花白粉病":
+      pesticide: "多菌灵可湿性粉剂"
+      concentration: "800-1000倍液"
+      period: "每7-10天喷施一次，连续2-3次"
+      tips: "注意通风透光，避免氮肥过量"
+    "金银花叶斑病":
+      pesticide: "代森锰锌可湿性粉剂"
+      concentration: "600-800倍液"
+      period: "每10-15天喷施一次，连续2-3次"
+      tips: "及时清除病叶，加强排水"
+    "金银花锈病":
+      pesticide: "粉锈宁乳油"
+      concentration: "1000-1500倍液"
+      period: "发病初期开始，每15天喷施一次"
+      tips: "增施磷钾肥，提高抗病力"
+    "金银花细菌性斑点":
+      pesticide: "农用链霉素可湿性粉剂"
+      concentration: "1000-2000倍液"
+      period: "发病初期开始，每7-10天喷施一次"
+      tips: "注意田间卫生，及时清除病残体"
+    "金银花枯萎病":
+      pesticide: "甲基立枯磷乳油"
+      concentration: "1000-1500倍液"
+      period: "发现病情时立即灌根处理"
+      tips: "拔除严重病株，对土壤进行消毒"
+    "金银花腐烂病":
+      pesticide: "甲基托布津可湿性粉剂"
+      concentration: "800-1000倍液"
+      period: "刮除病斑后涂抹，每7天一次"
+      tips: "保护伤口，防止病菌侵入"

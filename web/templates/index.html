@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金银花长势监测及病虫害识别系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .header {
+            text-align: center;
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #1a5f2a 0%, #2d8f3c 50%, #3ca651 100%);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1em;
+        }
+
+        .header .user-panel {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header .user-info {
+            color: white;
+            font-size: 0.95em;
+        }
+
+        .header .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .header .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            background: #f0f0f0;
+            color: #555;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab-btn:hover {
+            background: #e5e5e5;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1a5f2a 0%, #2d8f3c 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(45, 143, 60, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5f2a 0%, #2d8f3c 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(45, 143, 60, 0.4);
+        }
+
+        .result-card h3 {
+            border-bottom: 2px solid #2d8f3c;
+        }
+
+        .upload-area {
+            border: 3px dashed #2d8f3c;
+            background: linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%);
+        }
+
+        .upload-area:hover {
+            border-color: #1a5f2a;
+            background: linear-gradient(135deg, #f0fff0 0%, #e0f5e0 100%);
+        }
+
+        .history-item {
+            border-left: 4px solid #2d8f3c;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a5f2a 0%, #2d8f3c 100%);
+        }
+
+        .pagination button.active {
+            background: #2d8f3c;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a5f2a 0%, #2d8f3c 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌿 金银花长势监测及病虫害识别智慧农业系统</h1>
+            <p class="subtitle">基于YOLOv8与MobileNetV2-SE的智能农业监测平台</p>
+            <div class="user-panel">
+                <span class="user-info">欢迎，<span id="username-display"></span></span>
+                <button class="logout-btn" id="logout-btn">退出登录</button>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="upload">📤 图像上传</button>
+            <button class="tab-btn" data-tab="history">📋 历史记录</button>
+            <button class="tab-btn" data-tab="statistics">📊 数据统计</button>
+        </nav>
+
+        <main class="main-content">
+            <section id="upload-section" class="section active">
+                <div class="upload-container">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">📁</div>
+                        <p>点击或拖拽图像文件到这里</p>
+                        <p class="upload-hint">支持 JPG/PNG 格式，大小 ≤ 10MB</p>
+                        <input type="file" id="file-input" accept="image/jpeg,image/png" hidden>
+                    </div>
+                    <button class="btn btn-primary" id="upload-btn">开始分析</button>
+                </div>
+
+                <div class="result-container" id="result-container" style="display: none;">
+                    <div class="result-grid">
+                        <div class="result-card">
+                            <h3>📊 长势评估结果</h3>
+                            <div id="growth-result"></div>
+                        </div>
+                        <div class="result-card">
+                            <h3>🔍 病虫害检测结果</h3>
+                            <div id="detection-result"></div>
+                        </div>
+                        <div class="result-card full-width">
+                            <h3>💊 防治建议</h3>
+                            <div id="prevention-result"></div>
+                        </div>
+                        <div class="result-card full-width">
+                            <h3>🖼️ 检测结果可视化</h3>
+                            <div class="image-preview">
+                                <img id="annotated-image" src="" alt="检测结果">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading-overlay" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>正在分析图像，请稍候...</p>
+                </div>
+            </section>
+
+            <section id="history-section" class="section">
+                <div class="history-controls">
+                    <div class="filter-group">
+                        <label>病虫害类型:</label>
+                        <select id="disease-filter">
+                            <option value="">全部</option>
+                            <option value="金银花健康">金银花健康</option>
+                            <option value="金银花白粉病">金银花白粉病</option>
+                            <option value="金银花叶斑病">金银花叶斑病</option>
+                            <option value="金银花锈病">金银花锈病</option>
+                            <option value="金银花细菌性斑点">金银花细菌性斑点</option>
+                            <option value="金银花枯萎病">金银花枯萎病</option>
+                            <option value="金银花腐烂病">金银花腐烂病</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>日期范围:</label>
+                        <input type="date" id="start-date">
+                        <span>至</span>
+                        <input type="date" id="end-date">
+                    </div>
+                    <button class="btn btn-secondary" id="filter-btn">筛选</button>
+                    <button class="btn btn-danger" id="clear-history-btn">清空记录</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <p class="no-data">暂无历史记录</p>
+                </div>
+                <div class="pagination" id="pagination"></div>
+            </section>
+
+            <section id="statistics-section" class="section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>总分析次数</h3>
+                        <p class="stat-number" id="total-analyses">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>检测到的病虫害总数</h3>
+                        <p class="stat-number" id="total-detections">0</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>病虫害分布统计</h3>
+                    <div id="disease-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>健康度分布</h3>
+                    <div id="health-chart"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 金银花长势监测及病虫害识别智慧农业系统 | 基于YOLOv8与MobileNetV2-SE</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initUserPanel();
+            checkAuth();
+        });
+
+        async function initUserPanel() {
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                try {
+                    await fetch('/api/logout', { method: 'POST' });
+                    window.location.href = '/login';
+                } catch (error) {
+                    alert('退出失败: ' + error.message);
+                }
+            });
+        }
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/check_login');
+                const data = await response.json();
+
+                if (!data.logged_in) {
+                    window.location.href = '/login';
+                } else {
+                    document.getElementById('username-display').textContent = data.user.username;
+                }
+            } catch (error) {
+                window.location.href = '/login';
+            }
+        }
+    </script>
+</body>
+</html>
