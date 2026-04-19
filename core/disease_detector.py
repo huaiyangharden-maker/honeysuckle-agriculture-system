@@ -145,7 +145,7 @@ class DiseaseDetector:
 
         # 从配置文件获取模型路径
         model_config = cfg.get('model', {}) if cfg else {}
-        default_model_path = model_config.get('path', "outputs/金银花病害识别/best_model.pth")
+        default_model_path = model_config.get('path', "model/best_model.pth")
         
         model_path = model_path or default_model_path
         if not os.path.isabs(model_path):

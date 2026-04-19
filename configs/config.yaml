@@ -6,7 +6,7 @@ project:
 model:
   type: "yolov8n"
   pretrained: true
-  path: "outputs/金银花病害识别/best_model.pth"
+  path: "model/best_model.pth"
   backbone:
     type: "MobileNetV2_SE"
     pretrained_weights: "mobilenet_v2_weights.pth"

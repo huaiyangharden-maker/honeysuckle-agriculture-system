@@ -15,7 +15,7 @@ from pathlib import Path
 import warnings
 warnings.filterwarnings('ignore')
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 
 def set_seed(seed=42):
@@ -274,7 +274,7 @@ def run_step2_training(pretrained_path=None):
     train_loader = DataLoader(train_dataset, batch_size=8, shuffle=True, num_workers=0)
     val_loader = DataLoader(val_dataset, batch_size=8, shuffle=False, num_workers=0)
 
-    output_dir = "outputs/honeysuckle_disease"
+    output_dir = "."
     os.makedirs(output_dir, exist_ok=True)
 
     classifier = TwoStepClassifier(num_classes=7, model_type='mobilenetv2')
@@ -283,7 +283,7 @@ def run_step2_training(pretrained_path=None):
     print("📦 阶段 1: 冻结 backbone，仅训练分类头")
     print("=" * 60)
     classifier.freeze_backbone()
-    best_acc = classifier.train(train_loader, val_loader, epochs=20, lr=0.001, weight_decay=0.01, output_dir=output_dir + "/phase1")
+    best_acc = classifier.train(train_loader, val_loader, epochs=20, lr=0.001, weight_decay=0.01, output_dir=output_dir)
 
     print("\n" + "=" * 60)
     print("📦 阶段 2: 解冻全部层，微调整个模型")
@@ -321,7 +321,7 @@ def main():
         print("\n" + "=" * 60)
         print("🎉 训练完成!")
         print("=" * 60)
-        print(f"\n📁 模型: outputs/honeysuckle_disease/best_model.pth")
+        print(f"\n📁 模型: model/best_model.pth")
 
     else:
         print("\n用法:")
