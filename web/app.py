@@ -326,6 +326,37 @@ def logout():
     session.clear()
     return jsonify({'success': True, 'message': '已退出登录'})
 
+@app.route('/api/delete_account', methods=['POST'])
+def delete_account():
+    """
+    Handle user account deletion.
+    """
+    if 'user_id' not in session:
+        return jsonify({'success': False, 'message': '请先登录'})
+    
+    user_id = session['user_id']
+    
+    conn = get_db_connection()
+    if not conn:
+        return jsonify({'success': False, 'message': '数据库连接失败'})
+    
+    try:
+        with conn.cursor() as cursor:
+            # Delete user from database
+            cursor.execute("DELETE FROM users WHERE id = %s", (user_id,))
+            conn.commit()
+        
+        # Clear session
+        session.clear()
+        
+        return jsonify({'success': True, 'message': '账号已成功删除'})
+    except Exception as e:
+        print(f"Delete account error: {e}")
+        return jsonify({'success': False, 'message': '删除账号失败'})
+    finally:
+        if conn:
+            conn.close()
+
 @app.route('/api/check_login')
 def check_login():
     """

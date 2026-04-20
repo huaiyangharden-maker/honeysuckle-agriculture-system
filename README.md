@@ -193,6 +193,7 @@ python train_honeysuckle_disease.py --step 3
 | `/statistics` | GET | 获取统计数据 |
 | `/api/login` | POST | 用户登录 |
 | `/api/register` | POST | 用户注册 |
+| `/api/delete_account` | POST | 删除用户账号 |
 
 ---
 
